@@ -10,12 +10,11 @@
 <title>Megan → Hawaii 🌺</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap');
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     min-height: 100vh;
-    background: linear-gradient(180deg, #0077B6 0%, #023E8A 40%, #03045E 100%);
+    background: linear-gradient(180deg, #001B3A 0%, #003366 35%, #0077B6 70%, #0096C7 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25,319 +24,299 @@
     position: relative;
   }
 
-  /* ANIMATED OCEAN */
-  .ocean {
+  /* STARS */
+  .stars { position: fixed; top: 0; left: 0; right: 0; height: 60%; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d) var(--delay) infinite; }
+  @keyframes twinkle { 0%,100%{opacity:0.1} 50%{opacity:0.9} }
+
+  /* MOON */
+  .moon {
+    position: fixed; top: 40px; right: 60px; z-index: 1;
+    width: 50px; height: 50px;
+    background: radial-gradient(circle at 35% 35%, #FFF8DC, #FFD166);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255,209,102,0.4), 0 0 60px rgba(255,209,102,0.15);
+  }
+
+  /* SVG SCENE — ocean + beach + palms */
+  .scene {
     position: fixed;
     bottom: 0; left: 0; right: 0;
-    height: 180px;
-    overflow: hidden;
-    z-index: 0;
+    height: 220px;
+    z-index: 2;
   }
-  .wave {
-    position: absolute;
-    width: 200%;
-    height: 100%;
-    background: rgba(0, 180, 216, 0.3);
-    border-radius: 100% 100% 0 0;
-    animation: wave 6s linear infinite;
-  }
-  .wave:nth-child(2) {
-    background: rgba(0, 180, 216, 0.2);
-    animation-duration: 8s;
-    animation-delay: -2s;
-    top: 20px;
-  }
-  .wave:nth-child(3) {
-    background: rgba(0, 150, 199, 0.4);
-    animation-duration: 10s;
-    animation-delay: -4s;
-    top: 10px;
-  }
-  @keyframes wave {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  /* STARS */
-  .stars {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .star {
-    position: absolute;
-    width: 3px; height: 3px;
-    background: white;
-    border-radius: 50%;
-    opacity: 0;
-    animation: twinkle 3s infinite;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 0.9; }
-  }
-
-  /* PALM TREES */
-  .palm-left, .palm-right {
-    position: fixed;
-    bottom: 100px;
-    z-index: 1;
-    font-size: 90px;
-    opacity: 0.6;
-    animation: sway 4s ease-in-out infinite;
-  }
-  .palm-left { left: -10px; transform-origin: bottom center; }
-  .palm-right { right: -10px; transform-origin: bottom center; transform: scaleX(-1); animation-delay: -2s; }
-  @keyframes sway {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-  }
-  .palm-right { transform: scaleX(-1) rotate(-5deg); }
 
   /* CONTENT */
   .content {
     position: relative;
     z-index: 10;
     text-align: center;
-    padding: 20px;
+    padding: 20px 20px 240px;
     max-width: 420px;
     width: 100%;
   }
 
-  .emoji-header { font-size: 3.5rem; margin-bottom: 4px; animation: float 3s ease-in-out infinite; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
+  .emoji-header { font-size: 3rem; margin-bottom: 4px; animation: float 3s ease-in-out infinite; display: block; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
   h1 {
     font-family: 'Pacifico', cursive;
     font-size: 2rem;
     color: #FFD166;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
     margin-bottom: 4px;
-    line-height: 1.2;
+    line-height: 1.25;
   }
+  .subtitle { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 24px; letter-spacing: 0.05em; }
 
-  .subtitle {
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.75);
-    margin-bottom: 28px;
-    letter-spacing: 0.05em;
-  }
-
-  /* COUNTDOWN BOXES */
-  .countdown {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-  }
-
-  .unit {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    padding: 14px 10px 10px;
-    min-width: 72px;
-    flex: 1;
-    max-width: 90px;
-  }
-
-  .unit .num {
-    font-size: 2.4rem;
-    font-weight: 900;
-    color: #FFD166;
-    line-height: 1;
-    display: block;
-    text-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
-  }
-
-  .unit .label {
-    font-size: 0.65rem;
-    color: rgba(255, 255, 255, 0.7);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-top: 4px;
-    display: block;
-  }
-
-  /* DESTINATION LINE */
   .destination {
-    background: rgba(255,209,102,0.15);
-    border: 1px solid rgba(255,209,102,0.3);
+    background: rgba(255,209,102,0.12);
+    border: 1px solid rgba(255,209,102,0.35);
     border-radius: 12px;
-    padding: 12px 20px;
+    padding: 10px 18px;
     margin-bottom: 20px;
     color: #FFD166;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 700;
   }
 
-  /* ARRIVED STATE */
-  .arrived {
-    display: none;
-    text-align: center;
-  }
-  .arrived .big-emoji { font-size: 5rem; animation: bounce 0.6s infinite alternate; }
-  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
-  .arrived h2 { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #FFD166; margin: 10px 0; }
-  .arrived p { color: rgba(255,255,255,0.8); font-size: 1rem; }
-
-  /* INSTALL HINT */
-  .install-hint {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+  .countdown { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .unit {
     background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 20px;
-    padding: 8px 18px;
-    color: rgba(255,255,255,0.65);
-    font-size: 0.72rem;
-    z-index: 20;
-    white-space: nowrap;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 12px 8px 8px;
+    flex: 1; max-width: 86px;
     text-align: center;
   }
+  .unit .num { font-size: 2.2rem; font-weight: 900; color: #FFD166; line-height: 1; display: block; text-shadow: 0 0 16px rgba(255,209,102,0.6); }
+  .unit .label { font-size: 0.6rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; display: block; }
 
-  /* CONFETTI (arrived) */
+  .arrived { display: none; text-align: center; }
+  .arrived .big-emoji { font-size: 5rem; animation: bounce 0.6s infinite alternate; display: block; }
+  @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-14px)} }
+  .arrived h2 { font-family: 'Pacifico', cursive; font-size: 2.4rem; color: #FFD166; margin: 10px 0; }
+  .arrived p { color: rgba(255,255,255,0.8); }
+
+  .install-hint {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 7px 16px;
+    color: rgba(255,255,255,0.55); font-size: 0.7rem;
+    z-index: 30; white-space: nowrap;
+  }
+
   .confetti-piece {
-    position: fixed;
-    width: 10px; height: 10px;
-    top: -10px;
-    animation: confettiFall 3s linear infinite;
-    z-index: 100;
-    border-radius: 2px;
+    position: fixed; top: -12px;
+    animation: fall var(--d) var(--delay) linear infinite;
+    z-index: 100; border-radius: 2px;
   }
-  @keyframes confettiFall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
+  @keyframes fall { 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
 </style>
 </head>
 <body>
 
-<!-- Stars -->
 <div class="stars" id="stars"></div>
+<div class="moon"></div>
 
-<!-- Ocean -->
-<div class="ocean">
-  <div class="wave"></div>
-  <div class="wave"></div>
-  <div class="wave"></div>
-</div>
+<!-- SVG scene: beach + ocean + palms -->
+<svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Wave gradient -->
+    <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0096C7"/>
+      <stop offset="100%" stop-color="#023E8A"/>
+    </linearGradient>
+    <!-- Sand gradient -->
+    <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9C46A"/>
+      <stop offset="100%" stop-color="#D4A843"/>
+    </linearGradient>
+    <!-- Foam -->
+    <filter id="blur"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
 
-<!-- Palm trees -->
-<div class="palm-left">🌴</div>
-<div class="palm-right">🌴</div>
+  <!-- Ocean base -->
+  <rect x="0" y="80" width="400" height="140" fill="url(#oceanGrad)"/>
 
-<!-- Main content -->
+  <!-- Wave 1 (back, slow) -->
+  <path id="w1" fill="rgba(0,180,216,0.5)">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite"
+      values="
+        M0,105 C40,95 80,115 120,105 C160,95 200,115 240,105 C280,95 320,115 360,105 C380,100 400,100 400,105 L400,220 L0,220 Z;
+        M0,105 C40,115 80,95 120,105 C160,115 200,95 240,105 C280,115 320,95 360,105 C380,110 400,110 400,105 L400,220 L0,220 Z;
+        M0,105 C40,95 80,115 120,105 C160,95 200,115 240,105 C280,95 320,115 360,105 C380,100 400,100 400,105 L400,220 L0,220 Z
+      "/>
+  </path>
+
+  <!-- Wave 2 (mid) -->
+  <path fill="rgba(0,150,199,0.55)">
+    <animate attributeName="d" dur="5s" repeatCount="indefinite"
+      values="
+        M0,118 C50,108 100,128 150,118 C200,108 250,128 300,118 C350,108 400,118 400,118 L400,220 L0,220 Z;
+        M0,118 C50,128 100,108 150,118 C200,128 250,108 300,118 C350,128 400,118 400,118 L400,220 L0,220 Z;
+        M0,118 C50,108 100,128 150,118 C200,108 250,128 300,118 C350,108 400,118 400,118 L400,220 L0,220 Z
+      "/>
+  </path>
+
+  <!-- Foam/whitecap on wave 2 -->
+  <path fill="rgba(255,255,255,0.35)" filter="url(#blur)">
+    <animate attributeName="d" dur="5s" repeatCount="indefinite"
+      values="
+        M0,117 C50,110 100,122 150,117 C200,112 250,122 300,117 C350,112 400,117 400,120 L400,122 L0,122 Z;
+        M0,117 C50,124 100,112 150,117 C200,122 250,112 300,117 C350,122 400,117 400,120 L400,122 L0,122 Z;
+        M0,117 C50,110 100,122 150,117 C200,112 250,122 300,117 C350,112 400,117 400,120 L400,122 L0,122 Z
+      "/>
+  </path>
+
+  <!-- Wave 3 (front, fast) -->
+  <path fill="rgba(0,119,182,0.7)">
+    <animate attributeName="d" dur="3.5s" repeatCount="indefinite"
+      values="
+        M0,135 C60,125 120,145 180,135 C240,125 300,145 360,135 C380,130 400,133 400,135 L400,220 L0,220 Z;
+        M0,135 C60,145 120,125 180,135 C240,145 300,125 360,135 C380,140 400,137 400,135 L400,220 L0,220 Z;
+        M0,135 C60,125 120,145 180,135 C240,125 300,145 360,135 C380,130 400,133 400,135 L400,220 L0,220 Z
+      "/>
+  </path>
+
+  <!-- Foam on front wave -->
+  <path fill="rgba(255,255,255,0.5)" filter="url(#blur)">
+    <animate attributeName="d" dur="3.5s" repeatCount="indefinite"
+      values="
+        M0,134 C60,127 120,141 180,134 C240,127 300,141 360,134 C380,130 400,132 400,136 L400,138 L0,138 Z;
+        M0,134 C60,141 120,127 180,134 C240,141 300,127 360,134 C380,138 400,136 400,136 L400,138 L0,138 Z;
+        M0,134 C60,127 120,141 180,134 C240,127 300,141 360,134 C380,130 400,132 400,136 L400,138 L0,138 Z
+      "/>
+  </path>
+
+  <!-- Beach / sand -->
+  <path d="M0,148 C100,138 200,152 300,145 C350,142 400,148 400,148 L400,220 L0,220 Z" fill="url(#sandGrad)"/>
+
+  <!-- Sand shimmer detail -->
+  <path d="M0,160 C80,155 160,163 240,158 C320,153 400,158 400,160 L400,162 L0,162 Z" fill="rgba(255,255,220,0.2)"/>
+
+  <!-- LEFT PALM TREE (trunk + fronds) -->
+  <g transform="translate(30, 148)">
+    <!-- Trunk -->
+    <path d="M0,0 C2,-20 -3,-40 1,-65 C3,-80 0,-100 2,-120" stroke="#8B6914" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Trunk texture -->
+    <path d="M-1,-20 Q4,-22 1,-24" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <path d="M0,-38 Q5,-40 2,-42" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <path d="M1,-56 Q6,-58 3,-60" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <!-- Fronds -->
+    <path d="M2,-120 C-20,-135 -50,-125 -55,-110" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C10,-145 30,-148 42,-138" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C-5,-148 5,-162 18,-158" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C-30,-148 -38,-162 -30,-170" stroke="#3A8A3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C20,-138 40,-130 48,-118" stroke="#3A8A3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- Coconuts -->
+    <circle cx="-2" cy="-118" r="4" fill="#8B6914"/>
+    <circle cx="6" cy="-122" r="3.5" fill="#7A5C10"/>
+  </g>
+
+  <!-- RIGHT PALM TREE -->
+  <g transform="translate(368, 148) scale(-1,1)">
+    <path d="M0,0 C2,-20 -3,-40 1,-65 C3,-80 0,-100 2,-120" stroke="#8B6914" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M-1,-20 Q4,-22 1,-24" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <path d="M0,-38 Q5,-40 2,-42" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <path d="M1,-56 Q6,-58 3,-60" stroke="#6B4F10" stroke-width="1.5" fill="none"/>
+    <path d="M2,-120 C-20,-135 -50,-125 -55,-110" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C10,-145 30,-148 42,-138" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C-5,-148 5,-162 18,-158" stroke="#2D6A2D" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C-30,-148 -38,-162 -30,-170" stroke="#3A8A3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M2,-120 C20,-138 40,-130 48,-118" stroke="#3A8A3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="-2" cy="-118" r="4" fill="#8B6914"/>
+    <circle cx="6" cy="-122" r="3.5" fill="#7A5C10"/>
+  </g>
+
+  <!-- Palm sway animation (applied via JS) -->
+</svg>
+
 <div class="content">
-  <div class="emoji-header">✈️🌺</div>
+  <span class="emoji-header">✈️🌺</span>
   <h1>Megan's Hawaii<br>Countdown</h1>
   <p class="subtitle">Aloha is almost here...</p>
 
-  <div class="destination">
-    📍 Arriving December 29 · 5:00 PM Hawaii Time
-  </div>
+  <div class="destination">📍 Arriving December 29 · 5:00 PM Hawaii Time</div>
 
   <div class="countdown" id="countdown">
-    <div class="unit">
-      <span class="num" id="days">--</span>
-      <span class="label">Days</span>
-    </div>
-    <div class="unit">
-      <span class="num" id="hours">--</span>
-      <span class="label">Hours</span>
-    </div>
-    <div class="unit">
-      <span class="num" id="minutes">--</span>
-      <span class="label">Minutes</span>
-    </div>
-    <div class="unit">
-      <span class="num" id="seconds">--</span>
-      <span class="label">Seconds</span>
-    </div>
+    <div class="unit"><span class="num" id="days">--</span><span class="label">Days</span></div>
+    <div class="unit"><span class="num" id="hours">--</span><span class="label">Hours</span></div>
+    <div class="unit"><span class="num" id="minutes">--</span><span class="label">Minutes</span></div>
+    <div class="unit"><span class="num" id="seconds">--</span><span class="label">Seconds</span></div>
   </div>
 
   <div class="arrived" id="arrived">
-    <div class="big-emoji">🌺</div>
+    <span class="big-emoji">🌺</span>
     <h2>Aloha, Megan!</h2>
     <p>You're in Hawaii! 🌊🌴🌸<br>Enjoy every single second.</p>
   </div>
 </div>
 
-<!-- Install hint -->
-<div class="install-hint" id="installHint">
-  📱 Tap Share → "Add to Home Screen" to save as an app
-</div>
+<div class="install-hint" id="installHint">📱 Tap Share → "Add to Home Screen" to save as an app</div>
 
 <script>
-  // Target: December 29, 2026 at 5:00 PM Hawaii Standard Time (HST = UTC-10)
-  // HST is UTC-10, no daylight saving
-  // Dec 29 5:00 PM HST = Dec 30 03:00 AM UTC
-  const TARGET = new Date('2026-12-30T03:00:00Z');
+  const TARGET = new Date('2026-12-30T03:00:00Z'); // Dec 29 5pm HST
 
-  // Generate stars
+  // Stars
   const starsEl = document.getElementById('stars');
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 100; i++) {
     const s = document.createElement('div');
     s.className = 'star';
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top = Math.random() * 60 + '%';
-    s.style.animationDelay = Math.random() * 3 + 's';
-    s.style.animationDuration = (2 + Math.random() * 3) + 's';
-    s.style.width = s.style.height = (1 + Math.random() * 3) + 'px';
+    const sz = 1 + Math.random() * 2.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*3}s;--delay:${Math.random()*4}s`;
     starsEl.appendChild(s);
   }
 
-  function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+  // Palm sway via SVG animateTransform
+  document.querySelectorAll('.scene g').forEach((g, i) => {
+    const orig = g.getAttribute('transform');
+    const anim = document.createElementNS('http://www.w3.org/2000/svg','animateTransform');
+    anim.setAttribute('attributeName','transform');
+    anim.setAttribute('type','rotate');
+    anim.setAttribute('additive','sum');
+    anim.setAttribute('from', i === 0 ? '-3 30 148' : '3 -30 148');
+    anim.setAttribute('to',   i === 0 ? '3 30 148'  : '-3 -30 148');
+    anim.setAttribute('dur', i === 0 ? '4s' : '5s');
+    anim.setAttribute('repeatCount','indefinite');
+    anim.setAttribute('calcMode','spline');
+    anim.setAttribute('keySplines','0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95');
+    anim.setAttribute('keyTimes','0;0.5;1');
+    anim.setAttribute('values', i === 0 ? '-3 30 148;3 30 148;-3 30 148' : '3 -30 148;-3 -30 148;3 -30 148');
+    g.appendChild(anim);
+  });
+
+  function pad(n) { return String(Math.floor(n)).padStart(2,'0'); }
 
   function tick() {
-    const now = new Date();
-    const diff = TARGET - now;
-
+    const diff = TARGET - new Date();
     if (diff <= 0) {
       document.getElementById('countdown').style.display = 'none';
       document.getElementById('arrived').style.display = 'block';
       launchConfetti();
       return;
     }
-
-    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    document.getElementById('days').textContent    = pad(days);
-    document.getElementById('hours').textContent   = pad(hours);
-    document.getElementById('minutes').textContent = pad(minutes);
-    document.getElementById('seconds').textContent = pad(seconds);
+    document.getElementById('days').textContent    = pad(diff / 86400000);
+    document.getElementById('hours').textContent   = pad((diff % 86400000) / 3600000);
+    document.getElementById('minutes').textContent = pad((diff % 3600000) / 60000);
+    document.getElementById('seconds').textContent = pad((diff % 60000) / 1000);
   }
 
   function launchConfetti() {
-    const colors = ['#FFD166','#EF476F','#06D6A0','#118AB2','#FFF'];
-    for (let i = 0; i < 50; i++) {
+    const colors = ['#FFD166','#EF476F','#06D6A0','#118AB2','#ffffff'];
+    for (let i = 0; i < 60; i++) {
       const c = document.createElement('div');
       c.className = 'confetti-piece';
-      c.style.left = Math.random() * 100 + 'vw';
-      c.style.background = colors[Math.floor(Math.random() * colors.length)];
-      c.style.animationDelay = Math.random() * 3 + 's';
-      c.style.animationDuration = (2 + Math.random() * 2) + 's';
-      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      const sz = 6 + Math.random() * 8;
+      c.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;background:${colors[i%5]};--d:${2+Math.random()*2}s;--delay:${Math.random()*3}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
       document.body.appendChild(c);
     }
   }
 
-  // Hide install hint if already in standalone mode
-  if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+  if (navigator.standalone || matchMedia('(display-mode:standalone)').matches)
     document.getElementById('installHint').style.display = 'none';
-  }
 
   tick();
   setInterval(tick, 1000);
